@@ -67,11 +67,11 @@ window.MAY15_EXTRAS = {
 window.COUNTDOWNS = [
   { date: "2026-06-15", title: "Días que faltan para tu viaje", pastLabel: "ya pasó tu viaje" },
   {
-    date: "2026-10-22",
-    endDate: "2026-10-30",
+    date: "2027-06-01",
+    endDate: "2027-06-30",
     title: "días para vernos",
     duringText: "estamos juntos",
     pastLabel: "nos volveremos a ver pronto",
   },
-  { date: "2026-12-24", title: "días para navidad (nos veremos :p)", pastLabel: "ya fue navidad", id: "navidad" },
+  { date: "2026-12-24", title: "días para navidad", pastLabel: "ya fue navidad", id: "navidad" },
 ];
