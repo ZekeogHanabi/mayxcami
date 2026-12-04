@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adviento — May X Cami</title>
+    <style>
+      :root {
+        --bg: #fbd7e6;
+        --card: #fffdfd;
+        --border: #d8cfd6;
+        --muted: #7b6d79;
+        --ink: #3f3440;
+        --note-bg: #f6eef4;
+        --note-border: #e5d8e1;
+        --accent: #c97a94;
+        --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(180deg, var(--bg), #fff6fa);
+        font-family: Georgia, "Times New Roman", serif;
+        color: var(--ink);
+        padding: 40px 20px;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body.night {
+        background: linear-gradient(180deg, #f3d6ea, #fff7fb);
+      }
+
+      .decor {
+        position: fixed;
+        width: 120px;
+        height: 120px;
+        opacity: 0.14;
+        pointer-events: none;
+        background-repeat: no-repeat;
+        background-size: contain;
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.05));
+      }
+
+      .decor.tl {
+        top: 10px;
+        left: 10px;
+        transform: rotate(-8deg);
+      }
+
+      .decor.tr {
+        top: 10px;
+        right: 10px;
+        transform: rotate(10deg);
+      }
+
+      .decor.bl {
+        bottom: 10px;
+        left: 10px;
+        transform: rotate(8deg);
+      }
+
+      .decor.br {
+        bottom: 10px;
+        right: 10px;
+        transform: rotate(-10deg);
+      }
+
+      .decor.heart {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M60 102s-31-19.7-45.8-38.4C2.8 47.9 8.1 27.9 25.6 22.6c10.4-3.1 20.9 1.2 27.3 9.1 6.4-7.9 17-12.2 27.3-9.1 17.5 5.3 22.8 25.3 11.4 41C91 82.3 60 102 60 102z' fill='none' stroke='%237b6d79' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E");
+      }
+
+      .decor.cat {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M30 46 L20 20 L45 36 M90 46 L100 20 L75 36' fill='none' stroke='%237b6d79' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M25 50 C20 75 40 95 60 95 C80 95 100 75 95 50 C90 35 30 35 25 50 Z' fill='none' stroke='%237b6d79' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M43 56 Q48 50 53 56 M67 56 Q72 50 77 56' fill='none' stroke='%237b6d79' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M54 65 Q57 69 60 65 Q63 69 66 65' fill='none' stroke='%237b6d79' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M20 62 L8 60 M21 70 L9 72 M100 62 L112 60 M99 70 L111 72' fill='none' stroke='%237b6d79' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E");
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .decor {
+          animation: floaty 7s ease-in-out infinite;
+        }
+
+        .decor.tr,
+        .decor.bl {
+          animation-duration: 8.5s;
+        }
+      }
+
+      @keyframes floaty {
+        0% {
+          transform: translateY(0) scale(1) rotate(var(--r, 0deg));
+        }
+        50% {
+          transform: translateY(-3px) scale(1.02) rotate(var(--r, 0deg));
+        }
+        100% {
+          transform: translateY(0) scale(1) rotate(var(--r, 0deg));
+        }
+      }
+
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        background: var(--card);
+        border: 1px solid rgba(216, 207, 214, 0.65);
+        padding: 30px 32px;
+        box-shadow:
+          0 10px 30px rgba(0, 0, 0, 0.04),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+        position: relative;
+      }
+
+      .wrap::before {
+        content: "";
+        position: absolute;
+        top: -14px;
+        right: 18px;
+        width: 52px;
+        height: 52px;
+        opacity: 0.22;
+        background-repeat: no-repeat;
+        background-size: contain;
+        transform: rotate(6deg);
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.05));
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M60 102s-31-19.7-45.8-38.4C2.8 47.9 8.1 27.9 25.6 22.6c10.4-3.1 20.9 1.2 27.3 9.1 6.4-7.9 17-12.2 27.3-9.1 17.5 5.3 22.8 25.3 11.4 41C91 82.3 60 102 60 102z' fill='none' stroke='%237b6d79' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E");
+      }
+
+      .top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .meta {
+        font-family: var(--sans);
+        font-size: 12.5px;
+        color: var(--muted);
+        letter-spacing: 0.2px;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .back,
+      .tiny-link {
+        display: inline-block;
+        color: var(--muted);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(123, 109, 121, 0.35);
+        padding-bottom: 1px;
+        font-family: var(--sans);
+        font-size: 12.5px;
+        letter-spacing: 0.2px;
+        white-space: nowrap;
+        transition: color 140ms ease, border-color 140ms ease;
+      }
+
+      .back:hover,
+      .tiny-link:hover {
+        color: var(--ink);
+        border-bottom-color: rgba(63, 52, 64, 0.55);
+      }
+
+      .back:focus-visible,
+      .tiny-link:focus-visible,
+      .advent-day:focus-visible,
+      .modal-close:focus-visible {
+        outline: 2px solid rgba(63, 52, 64, 0.35);
+        outline-offset: 3px;
+      }
+
+      h1 {
+        font-size: 30px;
+        font-weight: 400;
+        margin: 0 0 12px 0;
+      }
+
+      .sub {
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 13.5px;
+        letter-spacing: 0.15px;
+        line-height: 1.7;
+        margin: 0 0 8px 0;
+      }
+
+      .advent-status {
+        min-height: 20px;
+        margin: 0 0 20px 0;
+        font-family: var(--sans);
+        font-size: 12.5px;
+        color: var(--muted);
+        letter-spacing: 0.15px;
+      }
+
+      .advent-status--hint {
+        color: var(--accent);
+      }
+
+      .advent-grid {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      @media (max-width: 620px) {
+        .advent-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 400px) {
+        .wrap {
+          padding: 24px 18px;
+        }
+
+        .advent-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 8px;
+        }
+      }
+
+      .advent-day {
+        appearance: none;
+        position: relative;
+        aspect-ratio: 1;
+        width: 100%;
+        padding: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--note-border);
+        background: var(--note-bg);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        transition:
+          transform 140ms ease,
+          border-color 140ms ease,
+          background 140ms ease,
+          box-shadow 140ms ease;
+      }
+
+      .advent-day:hover {
+        transform: translateY(-2px);
+        border-color: rgba(123, 109, 121, 0.45);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
+      }
+
+      .advent-day-num {
+        font-size: 21px;
+        line-height: 1;
+        font-weight: 400;
+      }
+
+      .advent-day-tag {
+        font-family: var(--sans);
+        font-size: 10.5px;
+        color: var(--muted);
+        letter-spacing: 0.2px;
+        line-height: 1;
+      }
+
+      .advent-day--today {
+        border-color: rgba(201, 122, 148, 0.65);
+        box-shadow: 0 4px 12px rgba(201, 122, 148, 0.1);
+      }
+
+      .advent-day--today .advent-day-tag {
+        color: var(--accent);
+      }
+
+      .advent-day--opened {
+        background: #fff9fb;
+        border-color: rgba(216, 207, 214, 0.8);
+      }
+
+      .advent-day--opened .advent-day-tag {
+        color: var(--accent);
+      }
+
+      .advent-day--locked {
+        background: rgba(246, 238, 244, 0.45);
+        border: 1px dashed var(--border);
+        color: var(--muted);
+        opacity: 0.7;
+        cursor: default;
+      }
+
+      .advent-day--locked:hover {
+        transform: none;
+        box-shadow: none;
+        border-color: var(--border);
+      }
+
+      @keyframes gentle-shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-3px); }
+        75% { transform: translateX(3px); }
+      }
+
+      .advent-day--shake {
+        animation: gentle-shake 240ms ease;
+      }
+
+      footer {
+        margin-top: 30px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(221, 210, 218, 0.8);
+        font-size: 15px;
+        line-height: 1.8;
+      }
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: rgba(63, 52, 64, 0.22);
+        backdrop-filter: blur(4px);
+        z-index: 50;
+      }
+
+      .modal.show {
+        display: flex;
+      }
+
+      .modal-card {
+        width: min(500px, 100%);
+        background: var(--card);
+        border: 1px solid var(--border);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        padding: 20px 22px 16px 22px;
+        border-radius: 12px;
+      }
+
+      .modal-date {
+        font-family: var(--sans);
+        font-size: 12px;
+        color: var(--accent);
+        letter-spacing: 0.2px;
+        margin: 0 0 6px 0;
+      }
+
+      .modal-title {
+        font-size: 19px;
+        font-weight: 400;
+        color: var(--ink);
+        margin: 0 0 10px 0;
+      }
+
+      .modal-title[hidden] {
+        display: none;
+      }
+
+      .modal-text {
+        font-size: 16px;
+        line-height: 1.85;
+        white-space: pre-line;
+        margin: 0;
+      }
+
+      .modal-actions {
+        margin-top: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+      }
+
+      .modal-close {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 12.5px;
+        padding: 6px 8px;
+        cursor: pointer;
+        border-bottom: 1px solid rgba(123, 109, 121, 0.35);
+        letter-spacing: 0.2px;
+      }
+
+      .modal-close:hover {
+        color: var(--ink);
+        border-bottom-color: rgba(63, 52, 64, 0.55);
+      }
+
+      .celebration-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9999;
+        overflow: hidden;
+      }
+
+      .celebration-heart {
+        position: absolute;
+        color: #c97a94;
+        opacity: 0.85;
+        animation: heart-rise linear forwards;
+        text-shadow: 0 2px 8px rgba(201, 122, 148, 0.25);
+      }
+
+      @keyframes heart-rise {
+        0% {
+          transform: translateY(0) scale(0.85);
+          opacity: 0;
+        }
+        12% {
+          opacity: 0.9;
+        }
+        100% {
+          transform: translateY(-105vh) scale(1.05) rotate(12deg);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="decor tl heart" aria-hidden="true" style="--r:-8deg"></div>
+    <div class="decor tr cat" aria-hidden="true" style="--r:10deg"></div>
+    <div class="decor bl cat" aria-hidden="true" style="--r:8deg"></div>
+    <div class="decor br heart" aria-hidden="true" style="--r:-10deg"></div>
+
+    <main class="wrap">
+      <div class="top">
+        <div class="meta">calendario de adviento / diciembre 2026</div>
+        <a class="back" href="./index.html">← volver</a>
+      </div>
+
+      <h1>adviento <span class="muted">para May</span></h1>
+      <p class="sub">un detallito cada día hasta nochebuena uwu</p>
+      <p class="advent-status" id="advent-status" aria-live="polite"></p>
+
+      <section class="advent-grid" id="advent-grid" aria-label="días del calendario de adviento"></section>
+
+      <footer>
+        <p style="margin: 0;">— <span class="muted">Cami</span></p>
+      </footer>
+    </main>
+
+    <div class="modal" id="advent-modal" role="dialog" aria-modal="true" aria-labelledby="advent-modal-date">
+      <div class="modal-card">
+        <p class="modal-date" id="advent-modal-date"></p>
+        <p class="modal-title" id="advent-modal-title" hidden></p>
+        <p class="modal-text" id="advent-modal-text"></p>
+        <div class="modal-actions">
+          <a href="#" id="advent-modal-link" class="tiny-link" style="margin-right: auto; display: none;">ver →</a>
+          <button class="modal-close" type="button" id="advent-modal-close">cerrar</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./celebration-effects.js"></script>
+    <script src="./advent-days.js"></script>
+    <script>
+      (() => {
+        const TZ = "America/New_York";
+        const TARGET_YEAR = 2026;
+        const TOTAL_DAYS = 24;
+        const STORAGE_KEY = "mayxcami-advent-2026";
+
+        const params = new URLSearchParams(window.location.search);
+
+        // Modo noche suave (hora Nueva York) + ?night=1/0
+        const nightOverride = params.get("night");
+        try {
+          const hourStr = new Intl.DateTimeFormat("en-US", {
+            timeZone: TZ,
+            hour: "2-digit",
+            hour12: false,
+          }).format(new Date());
+          const hour = Number(hourStr);
+          const autoNight = Number.isFinite(hour) && (hour >= 22 || hour < 6);
+          const isNight = nightOverride === "1" ? true : nightOverride === "0" ? false : autoNight;
+          if (isNight) document.body.classList.add("night");
+        } catch {}
+
+        const getTodayParts = () => {
+          const dateOverride = params.get("date");
+          if (dateOverride && /^\d{4}-\d{2}-\d{2}$/.test(dateOverride)) {
+            const [year, month, day] = dateOverride.split("-").map(Number);
+            return { year, month, day };
+          }
+          const parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: TZ,
+            year: "numeric",
+            month: "numeric",
+            day: "numeric",
+          }).formatToParts(new Date());
+          const pick = (type) => Number(parts.find((p) => p.type === type)?.value);
+          return { year: pick("year"), month: pick("month"), day: pick("day") };
+        };
+
+        const today = getTodayParts();
+
+        const isDayUnlocked = (day) => {
+          if (today.year > TARGET_YEAR) return true;
+          if (today.year < TARGET_YEAR) return false;
+          if (today.month < 12) return false;
+          return day <= today.day;
+        };
+
+        const isToday = (day) =>
+          today.year === TARGET_YEAR && today.month === 12 && today.day === day;
+
+        const loadOpened = () => {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            const arr = raw ? JSON.parse(raw) : [];
+            return new Set(Array.isArray(arr) ? arr : []);
+          } catch {
+            return new Set();
+          }
+        };
+
+        const saveOpened = (set) => {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
+          } catch {}
+        };
+
+        const opened = loadOpened();
+        const daysMap = new Map((window.ADVENT_DAYS || []).map((entry) => [entry.day, entry]));
+
+        const grid = document.getElementById("advent-grid");
+        const statusEl = document.getElementById("advent-status");
+        const modal = document.getElementById("advent-modal");
+        const modalDate = document.getElementById("advent-modal-date");
+        const modalTitle = document.getElementById("advent-modal-title");
+        const modalText = document.getElementById("advent-modal-text");
+        const modalLink = document.getElementById("advent-modal-link");
+        const modalClose = document.getElementById("advent-modal-close");
+
+        let hintTimer = null;
+
+        const updateStatus = (hintMessage = null) => {
+          if (!statusEl) return;
+          if (hintMessage) {
+            statusEl.textContent = hintMessage;
+            statusEl.classList.add("advent-status--hint");
+            clearTimeout(hintTimer);
+            hintTimer = window.setTimeout(() => updateStatus(), 2400);
+            return;
+          }
+          statusEl.classList.remove("advent-status--hint");
+          const unlockedCount = Array.from({ length: TOTAL_DAYS }, (_, i) => i + 1).filter(isDayUnlocked).length;
+          const openedCount = [...opened].filter((d) => d >= 1 && d <= TOTAL_DAYS && isDayUnlocked(d)).length;
+          statusEl.textContent = `abiertos: ${openedCount} / ${TOTAL_DAYS} · disponibles hoy: ${unlockedCount}`;
+        };
+
+        const closeModal = () => modal?.classList.remove("show");
+        if (modalClose) modalClose.addEventListener("click", closeModal);
+        if (modal) modal.addEventListener("click", (e) => e.target === modal && closeModal());
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && modal?.classList.contains("show")) closeModal();
+        });
+
+        const openDayModal = (day) => {
+          const entry = daysMap.get(day);
+          const firstOpen = !opened.has(day);
+          opened.add(day);
+          saveOpened(opened);
+
+          if (modalDate) {
+            modalDate.textContent = isToday(day) ? `${day} de diciembre · hoy` : `${day} de diciembre`;
+          }
+
+          if (modalTitle) {
+            if (entry?.title) {
+              modalTitle.textContent = entry.title;
+              modalTitle.hidden = false;
+            } else {
+              modalTitle.textContent = "";
+              modalTitle.hidden = true;
+            }
+          }
+
+          if (modalText) {
+            modalText.textContent = entry?.message || "un abrazo grande para ti hoy ♥";
+          }
+
+          if (modalLink) {
+            if (entry?.link) {
+              modalLink.href = entry.link;
+              modalLink.textContent = entry.linkText || "ver →";
+              if (entry.link.startsWith("http")) {
+                modalLink.target = "_blank";
+                modalLink.rel = "noopener noreferrer";
+              } else {
+                modalLink.removeAttribute("target");
+                modalLink.removeAttribute("rel");
+              }
+              modalLink.style.display = "inline-block";
+            } else {
+              modalLink.style.display = "none";
+            }
+          }
+
+          modal?.classList.add("show");
+          window.spawnCelebrationHearts?.(firstOpen ? 18 : 8);
+          renderGrid();
+          updateStatus();
+        };
+
+        const renderGrid = () => {
+          if (!grid) return;
+          grid.innerHTML = "";
+
+          for (let day = 1; day <= TOTAL_DAYS; day++) {
+            const unlocked = isDayUnlocked(day);
+            const todayFlag = isToday(day);
+            const isOpened = unlocked && opened.has(day);
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "advent-day";
+            if (!unlocked) btn.classList.add("advent-day--locked");
+            if (todayFlag) btn.classList.add("advent-day--today");
+            if (isOpened) btn.classList.add("advent-day--opened");
+
+            btn.setAttribute(
+              "aria-label",
+              unlocked
+                ? `Día ${day} de diciembre${isOpened ? ", abierto" : ""}`
+                : `Día ${day} de diciembre, bloqueado hasta esa fecha`
+            );
+
+            const num = document.createElement("span");
+            num.className = "advent-day-num";
+            num.textContent = String(day);
+
+            const tag = document.createElement("span");
+            tag.className = "advent-day-tag";
+            if (!unlocked) {
+              tag.textContent = "espera";
+            } else if (isOpened) {
+              tag.textContent = "♥";
+            } else if (todayFlag) {
+              tag.textContent = "hoy";
+            } else {
+              tag.textContent = "abrir";
+            }
+
+            btn.appendChild(num);
+            btn.appendChild(tag);
+
+            btn.addEventListener("click", () => {
+              if (!unlocked) {
+                btn.classList.remove("advent-day--shake");
+                void btn.offsetWidth;
+                btn.classList.add("advent-day--shake");
+                updateStatus(`todavía falta para el ${day} de diciembre uwu`);
+                return;
+              }
+              openDayModal(day);
+            });
+
+            grid.appendChild(btn);
+          }
+        };
+
+        renderGrid();
+        updateStatus();
+      })();
+    </script>
+  </body>
+</html>
